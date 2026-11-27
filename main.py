@@ -8,6 +8,7 @@ deterministic: the same input always produces the same output bytes.
 """
 
 import os
+from pathlib import Path
 
 # Get output directory from environment variable, default to /output
 output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
@@ -16,7 +17,9 @@ output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 os.makedirs(output_dir, exist_ok=True)
 
 # Read the exact bytes from line.txt in the same directory as this script
-with open("line.txt", "rb") as f:
+script_dir = Path(__file__).resolve().parent
+line_path = script_dir / "line.txt"
+with open(line_path, "rb") as f:
     content = f.read()
 
 # Write the content to entry.txt in the output directory
